@@ -1,0 +1,10 @@
+{
+  "email": {
+    "enabled": false,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "",
+    "sender_password_env": "DQ_EMAIL_APP_PASSWORD",
+    "recipient_emails": []
+  }
+}
