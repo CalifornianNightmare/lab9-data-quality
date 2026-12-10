@@ -1,0 +1,11 @@
+Execution environment:
+Python: 3.13.5
+pandas: 2.2.3
+pytest: 9.0.2
+numpy: 2.3.5
+matplotlib: 3.10.8
+flask: unavailable (ModuleNotFoundError)
+great_expectations: unavailable (ModuleNotFoundError)
+
+Dependency installation for Flask and Great Expectations was attempted, but
+package index DNS/network resolution failed in this environment.
