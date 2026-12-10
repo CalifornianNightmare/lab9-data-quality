@@ -56,14 +56,25 @@ place the provider's app password in the environment variable named by
 Do not commit passwords or app credentials to GitHub.
 
 ## Implemented checks
-- Completeness: percentage of non-null values per column.
-- Accuracy: employee age, positive salary, and allowed department values.
-- Consistency: non-negative experience and salary category correctness.
-- Drift: current age, salary, and department distribution compared with a
-  reference dataset when configured.
+- Completeness: percentage of non-null values per column. A column below 95%
+  completeness raises an alert.
+- Accuracy: age must be 18-70, salary must be positive, and department must be
+  IT, HR, or Finance. Accuracy below 98% fails the check.
+- Consistency: experience cannot be negative, and salary_category must match
+  the salary thresholds used by the ETL.
+- Drift: age, salary, and department distribution are compared with the
+  configured reference dataset.
 - Reporting: overall score, passed/failed check counts, and alerts.
 - Visualizations: completeness, age distribution, and average salary by
   department.
+
+## Examples of problems the framework can flag
+Examples include missing employee values, an age outside 18-70, a zero or
+negative salary, an unrecognized department, negative experience, a salary
+category that does not match the salary, or a material difference from the
+reference data. These are examples of conditions detected by the rules, not
+claims that they occurred in the supplied sample. The supplied sample data is
+clean, so its recorded report has no alerts.
 
 ## Reference data
 The laboratory handout uses the current dataset as its own reference when no
